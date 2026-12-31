@@ -1,0 +1,42 @@
+name: rebs_hrms
+description: "Offline-capable employee workspace: attendance, leave and dashboard."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.13.4
+
+dependencies:
+  connectivity_plus: ^7.3.2
+  dio: ^5.12.0
+  flutter:
+    sdk: flutter
+  flutter_screenutil: ^5.9.3
+  geolocator: ^14.0.1
+  get: ^4.7.3
+  intl: ^0.20.3
+  lucide_icons_flutter: ^4.0.5
+  path: ^1.9.1
+  sqflite: ^2.4.8
+  timezone: ^0.11.2
+  uuid: ^4.7.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  rebs_mock_server:
+    path: mock_server
+  sqflite_common_ffi: ^2.4.8
+  shelf: ^1.4.3
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/fonts/OFL-urbanist.txt
+
+  fonts:
+    - family: Urbanist
+      fonts:
+        - asset: assets/fonts/Urbanist.ttf
