@@ -1,4 +1,3 @@
-/// A refusal the client can act on. [code] is stable; [message] is for people.
 class ApiError implements Exception {
   const ApiError(
     this.status,

@@ -1,6 +1,5 @@
 import 'package:rebs_hrms/features/leave/model/leave_models.dart';
 
-/// Field names shared with the server's error body.
 class LeaveField {
   LeaveField._();
 
@@ -18,7 +17,6 @@ class LeaveRules {
   static int reasonLength(String reason) =>
       reason.replaceAll(RegExp(r'\s'), '').length;
 
-  /// Errors by field. Empty when the draft may be submitted.
   static Map<String, String> validate(
     LeaveDraft draft, {
     required DateTime today,

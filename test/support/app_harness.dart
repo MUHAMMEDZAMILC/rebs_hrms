@@ -17,17 +17,13 @@ import 'package:rebs_mock_server/rebs_mock_server.dart';
 import 'package:shelf/shelf.dart' as shelf;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
-/// 15:00 on 2 Jan 2026 in the company timezone, so "latest five" has to cross
-/// into December.
 final DateTime testNow = DateTime.utc(2026, 1, 2, 9, 30);
 
-/// Runs the mock server's own code without a socket, which widget tests need.
 class ServerAdapter implements HttpClientAdapter {
   ServerAdapter(this.server);
 
   final MockServer server;
 
-  /// Nothing can be reached.
   bool offline = false;
   final List<String> requests = [];
 
@@ -108,7 +104,6 @@ class TestApp {
       );
 }
 
-/// Starts the real app against the real mock server code.
 Future<TestApp> startApp(
   WidgetTester tester, {
   Size size = const Size(390, 844),
@@ -122,7 +117,6 @@ Future<TestApp> startApp(
   tester.platformDispatcher.textScaleFactorTestValue = textScale;
   final app = TestApp(now: now);
   addTearDown(() async {
-    // An open in-memory database would be shared with the next test.
     await app.services.database.close();
     tester.view.reset();
     tester.platformDispatcher.clearTextScaleFactorTestValue();
@@ -134,7 +128,6 @@ Future<TestApp> startApp(
   return app;
 }
 
-/// Skeletons animate forever, so pump a fixed time instead of settling.
 Future<void> settle(WidgetTester tester) async {
   for (var i = 0; i < 12; i++) {
     await tester.pump(const Duration(milliseconds: 100));

@@ -1,8 +1,6 @@
 import 'package:rebs_hrms/core/location/location_source.dart';
 import 'package:rebs_hrms/features/attendance/model/attendance_record.dart';
 
-/// A check-in or check-out as stored on the phone. [id] is created once, saved
-/// before the first request, and sent unchanged with every retry.
 class QueuedEvent {
   const QueuedEvent({
     required this.id,

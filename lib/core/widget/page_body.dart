@@ -2,7 +2,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rebs_hrms/core/constants/app_dimensions.dart';
 import 'package:rebs_hrms/core/material.dart';
 
-/// Centres page content in a readable column on tablets.
 class ContentWidth extends StatelessWidget {
   const ContentWidth({super.key, required this.child});
 
@@ -20,7 +19,6 @@ class ContentWidth extends StatelessWidget {
   );
 }
 
-/// A refreshable, scrolling page that clears the floating navigation bar.
 class PageBody extends StatelessWidget {
   const PageBody({super.key, required this.onRefresh, required this.children});
 

@@ -6,7 +6,6 @@ class GeoPoint {
   final double latitude;
   final double longitude;
 
-  /// Radius in metres the phone is confident about.
   final double accuracy;
 }
 
@@ -19,6 +18,5 @@ class LocationFailure implements Exception {
 }
 
 abstract class LocationSource {
-  /// Throws [LocationFailure]. [office] lets a simulation place itself.
   Future<GeoPoint> current(OfficeConfig office);
 }

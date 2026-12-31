@@ -17,7 +17,6 @@ enum LocationMode {
   final String label;
 }
 
-/// Uses the phone's GPS unless a reviewer has chosen a simulated result.
 class SwitchableLocation implements LocationSource {
   SwitchableLocation(this._device, this._database);
 
@@ -48,7 +47,6 @@ class SwitchableLocation implements LocationSource {
       office.longitude,
       accuracy: 5,
     ),
-    // One degree of latitude is about 111 km.
     LocationMode.outside => GeoPoint(
       office.latitude + 500 / 111195,
       office.longitude,

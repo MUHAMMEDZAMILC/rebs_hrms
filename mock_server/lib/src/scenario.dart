@@ -1,4 +1,3 @@
-/// Server behaviours a reviewer can switch on. Each stays on until changed.
 enum Scenario {
   success('success', 'Normal', 'Every request is answered normally.'),
   slow('slow', 'Slow', 'Every answer is delayed, but arrives in time.'),

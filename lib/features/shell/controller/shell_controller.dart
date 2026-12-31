@@ -9,8 +9,6 @@ import 'package:rebs_hrms/features/attendance/data/attendance_repository.dart';
 
 enum ShellTab { home, attendance, leave, profile }
 
-/// Holds the open tab, and decides when to sync: at start, when the app comes
-/// back to the front, and when a connection returns.
 class ShellController extends GetxController with WidgetsBindingObserver {
   ShellController({
     required this._attendance,

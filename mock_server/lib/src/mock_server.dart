@@ -19,10 +19,8 @@ class MockServer {
 
   final Store store;
 
-  /// Shorter than the app's timeout.
   final Duration slowDelay;
 
-  /// Longer than the app's timeout.
   final Duration holdDelay;
 
   final void Function(String line)? log;
@@ -39,7 +37,6 @@ class MockServer {
         Cascade().add(_admin.call).add(_withScenario(_api.call)).handler,
       );
 
-  // Test controls. Scenarios never apply to these.
   late final Router _admin =
       Router(notFoundHandler: (_) => Response.notFound(''))
         ..get('/__mock/scenario', (Request _) => _json(200, _scenarioState()))
@@ -103,8 +100,6 @@ class MockServer {
           return _saved(store.addLeave(body));
         });
 
-  /// 201 for a new record, 200 for a repeat. Only a new record can lose its
-  /// answer, so a retry with the same ID gets through.
   Future<Response> _saved(Saved saved) async {
     if (saved.created && scenario == Scenario.timeoutAfterSave) {
       return _hold();
@@ -163,9 +158,7 @@ class MockServer {
     try {
       final decoded = jsonDecode(await r.readAsString());
       if (decoded is Json) return decoded;
-    } on FormatException {
-      // Reported below.
-    }
+    } on FormatException catch (_) {}
     throw const ApiError(400, 'INVALID_JSON', 'Send a JSON object.');
   }
 

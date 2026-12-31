@@ -5,7 +5,6 @@ import 'package:rebs_mock_server/rebs_mock_server.dart';
 
 import 'support/app_harness.dart';
 
-/// Any overflow throws, so opening each page in each state is the check.
 void main() {
   const sizes = {
     'small phone, large text': (Size(320, 568), 1.3),

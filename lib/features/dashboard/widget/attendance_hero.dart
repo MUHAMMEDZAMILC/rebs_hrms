@@ -16,7 +16,6 @@ import 'package:rebs_hrms/features/dashboard/widget/duration_gauge.dart';
 import 'package:rebs_hrms/features/employee/model/employee.dart';
 import 'package:rebs_hrms/features/sync/widget/sync_chip.dart';
 
-/// The dark, rounded panel that opens the dashboard.
 class HeroPanel extends StatelessWidget {
   const HeroPanel({super.key, required this.child});
 

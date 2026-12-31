@@ -1,19 +1,4 @@
-enum ApiErrorKind {
-  /// The server could not be reached.
-  network,
-
-  /// It was reached but did not answer in time: the request may have worked.
-  timeout,
-
-  /// It failed, or sent something unreadable.
-  server,
-
-  /// It understood the request and refused it. Sending it again cannot help.
-  refused,
-
-  /// Nothing is saved on this phone yet.
-  notCached,
-}
+enum ApiErrorKind { network, timeout, server, refused, notCached }
 
 class ApiException implements Exception {
   const ApiException(

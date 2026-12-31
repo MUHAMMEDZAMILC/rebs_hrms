@@ -11,13 +11,10 @@ import 'package:uuid/uuid.dart';
 typedef LeaveData = ({LeaveBalance balance, List<LeaveRequest> requests});
 
 abstract class LeaveRepository {
-  /// Fires after the saved leave data changed.
   Stream<void> get changes;
 
-  /// Balances, and requests newest first.
   Future<Fetched<LeaveData>> load(Source source);
 
-  /// Needs a connection: leave is never queued.
   Future<void> submit(LeaveDraft draft);
 }
 
@@ -30,8 +27,6 @@ class ApiLeaveRepository implements LeaveRepository {
 
   final StreamController<void> _changes = StreamController<void>.broadcast();
 
-  /// The last submission without a definite answer. Sending the same request
-  /// again reuses its ID, so the server cannot save it twice.
   ({String id, Json body})? _unanswered;
 
   @override
@@ -53,7 +48,6 @@ class ApiLeaveRepository implements LeaveRepository {
       LeaveRequest.fromJson(r as Json, _clock.at),
   ];
 
-  /// Both are saved together, so the balance always matches the list.
   Future<void> _refresh() async {
     final [balance, requests] = await Future.wait([
       _api.get('/leave/balance'),
@@ -103,9 +97,7 @@ class ApiLeaveRepository implements LeaveRepository {
     }
     try {
       await _refresh();
-    } on ApiException {
-      // The request is accepted. The next load shows it.
-    }
+    } on ApiException catch (_) {}
     _changes.add(null);
   }
 }

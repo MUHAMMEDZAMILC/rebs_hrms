@@ -10,7 +10,6 @@ import 'package:rebs_hrms/core/widget/filter_chips.dart';
 import 'package:rebs_hrms/core/widget/pill_button.dart';
 import 'package:rebs_hrms/features/profile/controller/reviewer_controller.dart';
 
-/// Test controls for whoever reviews the app. Hidden in release builds.
 class ReviewerTools extends GetView<ReviewerController> {
   const ReviewerTools({super.key});
 

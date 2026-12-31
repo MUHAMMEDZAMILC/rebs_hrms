@@ -20,7 +20,6 @@ class RebsApp extends StatelessWidget {
     final size = view.physicalSize / view.devicePixelRatio;
     final tablet = size.shortestSide >= AppDimensions.tabletBreakpoint;
     return ScreenUtilInit(
-      // Tablets keep true sizes instead of scaling the phone design up.
       designSize: tablet ? size : AppDimensions.phoneDesign,
       minTextAdapt: true,
       builder: (context, _) => GetMaterialApp(

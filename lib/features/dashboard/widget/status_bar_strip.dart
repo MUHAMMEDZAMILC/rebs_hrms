@@ -1,6 +1,5 @@
 import 'package:rebs_hrms/core/material.dart';
 
-/// Keeps the white status bar icons readable once the dark hero scrolls away.
 class StatusBarStrip extends StatefulWidget {
   const StatusBarStrip({super.key, required this.child});
 

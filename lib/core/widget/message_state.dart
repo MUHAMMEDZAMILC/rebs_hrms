@@ -7,7 +7,6 @@ import 'package:rebs_hrms/core/widget/app_text.dart';
 import 'package:rebs_hrms/core/widget/icon_tile.dart';
 import 'package:rebs_hrms/core/widget/pill_button.dart';
 
-/// One look for the empty, error and offline-without-cache states.
 class MessageState extends StatelessWidget {
   const MessageState({
     super.key,
@@ -18,7 +17,6 @@ class MessageState extends StatelessWidget {
     this.onAction,
   });
 
-  /// For a controller whose load failed.
   factory MessageState.failure(LoadController<dynamic> c) {
     final offline = c.status.value == LoadStatus.offline;
     return MessageState(

@@ -81,11 +81,8 @@ class LeaveRequest {
   };
 }
 
-/// The result of a submission. [created] is false when it was a repeat.
 typedef Saved = ({Json body, bool created});
 
-/// In-memory data with the rules a production server would have to enforce.
-/// Every write is synchronous, so a check and its insert cannot interleave.
 class Store {
   Store({DateTime Function()? now}) : _now = now ?? DateTime.now {
     tzdata.initializeTimeZones();
@@ -100,7 +97,6 @@ class Store {
   static const Map<String, int> yearlyLeave = {'casual': 12, 'sick': 7};
   static const int minReasonLength = 10;
 
-  /// Allows a slightly fast phone clock, and events kept offline for a week.
   static const Duration maxAhead = Duration(minutes: 5);
   static const Duration maxAge = Duration(days: 7);
 
@@ -136,8 +132,6 @@ class Store {
       'standardWorkMinutes': 480,
     },
   };
-
-  // Attendance
 
   Json attendance(String? month) {
     if (month == null || !RegExp(r'^\d{4}-(0[1-9]|1[0-2])$').hasMatch(month)) {
@@ -189,8 +183,6 @@ class Store {
       );
     }
 
-    // Identity first: a repeat gets the original answer, whatever has
-    // happened since.
     final known = _events[id];
     if (known != null) {
       if (known.type != type || known.occurredAt != at) {
@@ -265,18 +257,13 @@ class Store {
     return (body: event.toJson(), created: true);
   }
 
-  /// Records the same attendance as if another device had sent it first.
   void addCompetingEvent(Json body) {
     final id = _text(body, 'eventId');
     if (hasEvent(id)) return;
     try {
       addEvent({...body, 'eventId': 'other-device-$id'});
-    } on ApiError {
-      // Not a valid event: the caller's own submission reports why.
-    }
+    } on ApiError catch (_) {}
   }
-
-  // Leave
 
   Json balance() => {
     'balances': [
@@ -387,7 +374,6 @@ class Store {
 
   static bool _isDate(String s) {
     if (!RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(s)) return false;
-    // Rejects dates that roll over, such as 2026-02-30.
     return DateTime.tryParse('${s}T00:00:00Z')
             ?.toIso8601String()
             .startsWith(s) ??
@@ -414,9 +400,6 @@ class Store {
     return 2 * 6371000 * math.asin(math.min(1, math.sqrt(a)));
   }
 
-  // Seed
-
-  /// Back to the starting data: past attendance, nothing for today.
   void reset() {
     _events.clear();
     _leave.clear();

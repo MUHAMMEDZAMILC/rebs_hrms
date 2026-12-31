@@ -6,7 +6,6 @@ import 'package:rebs_hrms/core/material.dart';
 import 'package:rebs_hrms/core/theme/app_colors.dart';
 import 'package:rebs_hrms/core/widget/app_text.dart';
 
-/// Half-circle gauge of time worked against a full day.
 class DurationGauge extends StatelessWidget {
   const DurationGauge({super.key, required this.worked, required this.full});
 

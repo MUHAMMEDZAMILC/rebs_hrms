@@ -165,7 +165,6 @@ void main() {
     });
 
     test('saved but unanswered: the retry makes no duplicate', () async {
-      // Shorter waits, because this test runs in real time.
       app.server = MockServer(
         now: () => now,
         holdDelay: const Duration(milliseconds: 300),
@@ -222,7 +221,6 @@ void main() {
       app.adapter.offline = true;
       await record(EventType.checkIn);
       await record(EventType.checkOut);
-      // Too old for the server by the time it is sent.
       now = now.add(const Duration(days: 8));
       app.adapter
         ..offline = false
@@ -237,7 +235,6 @@ void main() {
     });
 
     test('a later success replaces an earlier refusal', () async {
-      // The phone clock was an hour fast, and was then corrected.
       now = now.add(const Duration(hours: 1));
       app.adapter.offline = true;
       await record(EventType.checkIn);

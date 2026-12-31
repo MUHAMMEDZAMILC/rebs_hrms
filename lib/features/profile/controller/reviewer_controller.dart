@@ -10,7 +10,6 @@ import 'package:rebs_hrms/core/network/api_service.dart';
 import 'package:rebs_hrms/core/state/app_reload.dart';
 import 'package:rebs_hrms/features/profile/data/mock_controls.dart';
 
-/// Drives the reviewer tools: server address, scenario and location.
 class ReviewerController extends GetxController {
   ReviewerController({
     required this._api,
@@ -31,7 +30,6 @@ class ReviewerController extends GetxController {
   );
   final RxString addressError = ''.obs;
 
-  /// Null while the server cannot be reached.
   final Rxn<MockState> server = Rxn<MockState>();
   final RxBool busy = false.obs;
 
@@ -45,7 +43,6 @@ class ReviewerController extends GetxController {
 
   Future<void> selectScenario(String id) => _run(() => _controls.select(id));
 
-  /// Starting data on the server, and nothing left on this phone.
   Future<void> resetAll() => _run(() async {
     final state = await _controls.reset();
     await _database.clearData();

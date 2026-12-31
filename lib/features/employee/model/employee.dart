@@ -23,7 +23,6 @@ class OfficeConfig {
   final int radiusMetres;
   final String timezone;
 
-  /// Length of a full day. Only used to draw the dashboard gauge.
   final Duration standardWork;
 }
 

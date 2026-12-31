@@ -6,7 +6,6 @@ import 'package:rebs_hrms/core/location/device_location.dart';
 import 'package:rebs_hrms/core/location/location_source.dart';
 import 'package:rebs_hrms/features/employee/model/employee.dart';
 
-/// Google Play services can stop answering, and then every call hangs.
 class _StuckGeolocator extends GeolocatorPlatform {
   @override
   Future<bool> isLocationServiceEnabled() => Completer<bool>().future;

@@ -6,7 +6,6 @@ class AppDimensions {
 
   static const Size phoneDesign = Size(390, 844);
 
-  /// Content column on tablets, so cards are not stretched edge to edge.
   static const double maxContentWidth = 640;
   static const double tabletBreakpoint = 600;
 

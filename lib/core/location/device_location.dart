@@ -11,8 +11,6 @@ class DeviceLocation implements LocationSource {
   @override
   Future<GeoPoint> current(OfficeConfig office) async {
     try {
-      // This can hang when Google Play services does not answer. Then the
-      // position request, which has its own limit, decides.
       final enabled = await Geolocator.isLocationServiceEnabled().timeout(
         AppConfig.locationCheckTimeout,
         onTimeout: () => true,
@@ -39,8 +37,6 @@ class DeviceLocation implements LocationSource {
     } on LocationFailure {
       rethrow;
     } on Object {
-      // A timeout, no fix, or a platform error. A last known position is not
-      // used: it could be from before the employee left the office.
       throw const LocationFailure(LocationFailureKind.unavailable);
     }
   }

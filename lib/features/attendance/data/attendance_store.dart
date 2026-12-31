@@ -8,8 +8,6 @@ import 'package:rebs_hrms/features/attendance/model/attendance_record.dart';
 import 'package:rebs_hrms/features/sync/model/queued_event.dart';
 import 'package:sqflite/sqflite.dart';
 
-/// Attendance in SQLite: `attendance_days` mirrors the server, and
-/// `attendance_events` is this phone's own events with their sync state.
 class AttendanceStore {
   AttendanceStore(this._database, this._clock);
 
@@ -20,18 +18,12 @@ class AttendanceStore {
 
   Stream<void> get changes => _changes.stream;
 
-  /// Goes up with every synced event, so a month requested before the event
-  /// was accepted is not written over it.
   int revision = 0;
 
   Database get _db => _database.db;
 
   void notify() => _changes.add(null);
 
-  // Events
-
-  /// Saves the event if the day allows it. The check and the insert share one
-  /// transaction, so two taps cannot both pass.
   Future<void> add(QueuedEvent event) async {
     await _db.transaction((tx) async {
       final record = await _day(tx, event.workDate);
@@ -60,7 +52,6 @@ class AttendanceStore {
       ) ??
       0;
 
-  /// The server has the event: it now counts as server data.
   Future<void> markSynced(QueuedEvent event) async {
     revision++;
     await _db.transaction((tx) async {
@@ -73,7 +64,6 @@ class AttendanceStore {
       final column = event.type == EventType.checkIn
           ? 'check_in_at'
           : 'check_out_at';
-      // Two steps, because Android 10 and older lack SQLite's upsert.
       await tx.insert('attendance_days', {
         'work_date': event.workDate,
       }, conflictAlgorithm: ConflictAlgorithm.ignore);
@@ -87,8 +77,6 @@ class AttendanceStore {
     notify();
   }
 
-  /// [withCheckOut] also refuses the day's pending check-out, which has
-  /// nothing to follow any more.
   Future<void> markRejected(
     QueuedEvent event,
     String code,
@@ -132,8 +120,6 @@ class AttendanceStore {
     whereArgs: [event.id],
   );
 
-  // Server data
-
   Future<void> saveMonth(String month, Json body) async {
     final records = (body['records'] as List).cast<Json>();
     String? time(Object? event) =>
@@ -155,7 +141,6 @@ class AttendanceStore {
     });
   }
 
-  /// When [month], or any month if null, was last loaded.
   Future<DateTime?> updatedAt([String? month]) async {
     final rows = await _db.query(
       'cache_entries',
@@ -169,19 +154,15 @@ class AttendanceStore {
         : _clock.at(DateTime.fromMillisecondsSinceEpoch(at, isUtc: true));
   }
 
-  // Combined view
-
   Future<AttendanceRecord> day(String date) => _day(_db, date);
 
   Future<AttendanceRecord> _day(DatabaseExecutor db, String date) async =>
       (await _records(db, 'work_date = ?', [date])).firstOrNull ??
       AttendanceRecord(date: CompanyClock.parseDate(date));
 
-  /// Newest first.
   Future<List<AttendanceRecord>> month(String month) =>
       _records(_db, 'work_date LIKE ?', ['$month-%']);
 
-  /// Newest first.
   Future<List<AttendanceRecord>> latest(int count) =>
       _records(_db, '1 = 1', const [], limit: count);
 
@@ -241,8 +222,6 @@ class AttendanceStore {
           .firstOrNull;
     }
 
-    // Only the latest event of a type matters: an earlier refusal is history
-    // once a new attempt is waiting or accepted.
     final latest = {for (final e in events) e['type']: e};
     return AttendanceRecord(
       date: CompanyClock.parseDate(date),

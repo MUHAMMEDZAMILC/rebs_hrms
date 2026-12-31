@@ -4,8 +4,6 @@ import 'package:rebs_hrms/core/error/api_exception.dart';
 
 typedef Json = Map<String, dynamic>;
 
-/// The only class that talks HTTP. Every failure leaves as an [ApiException].
-/// It never retries: callers decide, because only they know what is safe.
 class ApiService {
   ApiService({
     required String baseUrl,
@@ -67,8 +65,6 @@ class ApiService {
   static ApiException _fromResponse(Response<dynamic> response) {
     final status = response.statusCode ?? 0;
     final body = response.data;
-    // Only our API's own error body counts as a refusal. A bare 404 from a
-    // proxy or a stopped tunnel must not discard saved attendance.
     if (body is Json && body['code'] is String && _refusals.contains(status)) {
       final fields = body['fieldErrors'];
       return ApiException(

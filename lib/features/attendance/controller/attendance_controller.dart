@@ -13,7 +13,6 @@ class AttendanceController extends LoadController<List<AttendanceRecord>> {
 
   late final Rx<DateTime> month = _firstOf(_clock.today()).obs;
 
-  /// Null shows every record.
   final Rxn<SyncState> filter = Rxn<SyncState>();
   final RxInt pending = 0.obs;
   final RxBool syncing = false.obs;
@@ -75,7 +74,6 @@ class AttendanceController extends LoadController<List<AttendanceRecord>> {
         await listener.cancel();
       }
       pending.value = left;
-      // The refusal has its own message.
       if (refused > 0) return;
       Toast.show(switch ((before, left)) {
         (0, _) => 'Everything is already synced',

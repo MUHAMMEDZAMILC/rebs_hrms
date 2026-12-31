@@ -38,7 +38,6 @@ class LeaveBalance {
   int totalFor(LeaveType type) => total[type] ?? 0;
 }
 
-/// What the employee fills in. Dates carry no time.
 class LeaveDraft {
   const LeaveDraft({
     required this.type,
@@ -52,7 +51,6 @@ class LeaveDraft {
   final DateTime? end;
   final String reason;
 
-  /// Every calendar day counts, both ends included.
   int get days {
     final s = start, e = end;
     if (s == null || e == null || e.isBefore(s)) return 0;
@@ -77,7 +75,6 @@ class LeaveRequest {
     this.note = '',
   });
 
-  /// [at] turns an instant into company time.
   factory LeaveRequest.fromJson(
     Map<String, dynamic> j,
     DateTime Function(DateTime) at,
@@ -100,7 +97,6 @@ class LeaveRequest {
   final LeaveStatus status;
   final DateTime submittedAt;
 
-  /// The reviewer's remark, if any.
   final String note;
 
   int get days => LeaveDraft(type: type, start: start, end: end).days;

@@ -23,25 +23,18 @@ typedef AttendanceOverview = ({
 });
 
 abstract class AttendanceRepository {
-  /// Fires after any change to the attendance saved on this phone.
   Stream<void> get changes;
 
-  /// Events the server refused, as it happens.
   Stream<AttendanceEvent> get rejections;
 
-  /// Today, and the newest [count] records across month boundaries.
   Future<Fetched<AttendanceOverview>> overview(Source source, int count);
 
-  /// Newest first.
   Future<Fetched<List<AttendanceRecord>>> month(Source source, DateTime month);
 
-  /// Checks the rules and the location, saves the event on this phone, and
-  /// starts sending it. Throws [AttendanceProblem].
   Future<void> record(EventType type);
 
   Future<int> pendingCount();
 
-  /// Tries to send every pending event now. Returns how many still wait.
   Future<int> syncNow();
 
   Future<void> dispose();
@@ -82,7 +75,6 @@ class OfflineAttendanceRepository implements AttendanceRepository {
     final today = _clock.today();
     if (source == Source.network) {
       await _refreshMonth(CompanyClock.monthKey(today));
-      // Early in a month the newest records are still in the previous one.
       if ((await _store.latest(count)).length < count) {
         await _refreshMonth(
           CompanyClock.monthKey(DateTime(today.year, today.month - 1)),
@@ -107,7 +99,6 @@ class OfflineAttendanceRepository implements AttendanceRepository {
     final records = await _store.month(key);
     final updatedAt = await _store.updatedAt(key);
     if (updatedAt != null) return Fetched(records, updatedAt);
-    // A new month that began offline still shows this phone's own events.
     final any = await _store.updatedAt();
     if (records.isEmpty || any == null) {
       throw const ApiException(
@@ -118,8 +109,6 @@ class OfflineAttendanceRepository implements AttendanceRepository {
     return Fetched(records, any);
   }
 
-  /// If an event was accepted while the month was on its way, the answer may
-  /// not include it, so it is requested again.
   Future<void> _refreshMonth(String month) async {
     for (var attempt = 0; attempt < 3; attempt++) {
       final before = _store.revision;
@@ -145,7 +134,6 @@ class OfflineAttendanceRepository implements AttendanceRepository {
     } on ApiException {
       throw _notLoaded;
     }
-    // Before asking for a location: no point if the day does not allow it.
     final early = AttendanceRules.check(type, today.status);
     if (early != null) throw early;
 

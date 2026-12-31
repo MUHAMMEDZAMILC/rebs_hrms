@@ -3,7 +3,6 @@ import 'package:rebs_hrms/core/network/api_service.dart';
 typedef MockScenario = ({String id, String label, String description});
 typedef MockState = ({String current, List<MockScenario> available});
 
-/// The mock server's own test endpoints. A real server has none of these.
 abstract class MockControls {
   Future<MockState> load();
 

@@ -16,7 +16,6 @@ class AttendanceList extends StatelessWidget {
 
   final List<AttendanceRecord> records;
 
-  /// Pass a ticking time to keep today's duration live.
   final DateTime? now;
 
   @override

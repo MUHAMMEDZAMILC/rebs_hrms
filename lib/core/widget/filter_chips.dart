@@ -19,7 +19,6 @@ class FilterChips<T> extends StatelessWidget {
   final String Function(T) label;
   final ValueChanged<T> onSelected;
 
-  /// Wrap onto several lines instead of scrolling sideways.
   final bool wrap;
 
   @override

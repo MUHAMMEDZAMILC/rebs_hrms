@@ -7,7 +7,6 @@ import 'package:rebs_hrms/features/employee/model/employee.dart';
 class Geofence {
   Geofence._();
 
-  /// Null when [point] is close enough to the office.
   static AttendanceProblem? check(GeoPoint point, OfficeConfig office) {
     final metres = distanceMetres(
       point.latitude,
@@ -15,8 +14,6 @@ class Geofence {
       office.latitude,
       office.longitude,
     );
-    // An approximate position can be kilometres off, so its distance says
-    // nothing either way.
     if (point.accuracy > office.radiusMetres) {
       return const AttendanceProblem(
         'Location is not precise enough',
@@ -38,7 +35,6 @@ class Geofence {
       ? '${metres.round()} m'
       : '${(metres / 1000).toStringAsFixed(1)} km';
 
-  /// Great-circle distance (haversine).
   static double distanceMetres(
     double lat1,
     double lng1,

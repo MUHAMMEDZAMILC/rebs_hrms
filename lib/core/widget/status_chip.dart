@@ -16,7 +16,6 @@ enum ChipTone {
   final Color background;
 }
 
-/// Always an icon and a label, so a status never relies on colour alone.
 class StatusChip extends StatelessWidget {
   const StatusChip({
     super.key,

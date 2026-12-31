@@ -8,7 +8,6 @@ class LeaveController extends LoadController<LeaveData> {
 
   final LeaveRepository _repository;
 
-  /// Null shows every request.
   final Rxn<LeaveStatus> filter = Rxn<LeaveStatus>();
 
   List<LeaveRequest> get visible => (data?.requests ?? const [])

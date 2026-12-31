@@ -19,7 +19,6 @@ import 'package:rebs_hrms/features/leave/data/leave_repository.dart';
 import 'package:rebs_hrms/features/profile/data/mock_controls.dart';
 import 'package:sqflite/sqflite.dart' as sqflite;
 
-/// Everything that lives as long as the app, built before the first frame.
 class AppServices {
   const AppServices({
     required this.clock,
@@ -34,7 +33,6 @@ class AppServices {
     required this.controls,
   });
 
-  /// The real app: SQLite on disk, HTTP, GPS and the phone's network state.
   static Future<AppServices> start() async {
     final database = await AppDatabase.open(
       sqflite.databaseFactory,
@@ -53,7 +51,6 @@ class AppServices {
     return services;
   }
 
-  /// Connects the parts. Tests pass their own edges and share the rest.
   static Future<AppServices> create({
     required AppDatabase database,
     required ApiService api,
@@ -64,11 +61,8 @@ class AppServices {
     if (AppConfig.reviewerTools) await location.restore();
     final employees = ApiEmployeeRepository(api, database, clock);
     try {
-      // Applies the saved company timezone before anything asks for "today".
       await employees.me(Source.cache);
-    } on Object {
-      // First start: the default applies until the server answers.
-    }
+    } on Object catch (_) {}
     return AppServices(
       clock: clock,
       network: NetworkStatus(),

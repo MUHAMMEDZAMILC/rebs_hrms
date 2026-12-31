@@ -38,7 +38,6 @@ class AppCard extends StatelessWidget {
             color: gradient == null ? AppColors.card : null,
             gradient: gradient,
             borderRadius: radius,
-            // Same width on both, so plain and gradient cards line up.
             border: Border.all(
               color: gradient == null ? AppColors.border : Colors.transparent,
             ),

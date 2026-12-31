@@ -6,8 +6,6 @@ import 'package:sqflite/sqflite.dart';
 
 typedef CacheEntry = ({Json value, DateTime updatedAt});
 
-/// Opens the SQLite file and stores whole API answers. Attendance has its own
-/// tables because events need ordering, constraints and transactions.
 class AppDatabase {
   AppDatabase._(this.db);
 
@@ -39,7 +37,6 @@ class AppDatabase {
         error_message TEXT NOT NULL DEFAULT ''
       )
     ''');
-    // The last line of defence against a double tap.
     await db.execute('''
       CREATE UNIQUE INDEX one_pending_event
       ON attendance_events (work_date, type) WHERE status = 'pending'
@@ -76,7 +73,6 @@ class AppDatabase {
     );
   }
 
-  /// Like [read], for screens that cannot show anything without it.
   Future<CacheEntry> require(String key) async =>
       await read(key) ?? (throw notCached);
 
@@ -96,7 +92,6 @@ class AppDatabase {
     'updated_at': updatedAt.millisecondsSinceEpoch,
   }, conflictAlgorithm: ConflictAlgorithm.replace);
 
-  /// Removes cached data and events, and keeps the reviewer's settings.
   Future<void> clearData() => db.transaction((tx) async {
     await tx.delete('attendance_events');
     await tx.delete('attendance_days');

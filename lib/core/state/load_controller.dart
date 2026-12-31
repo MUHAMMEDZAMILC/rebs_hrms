@@ -4,10 +4,8 @@ import 'dart:developer';
 import 'package:get/get.dart';
 import 'package:rebs_hrms/core/error/api_exception.dart';
 
-/// Where a repository should read from.
 enum Source { cache, network }
 
-/// A value with the time the server last confirmed it.
 class Fetched<T> {
   const Fetched(this.value, this.updatedAt);
 
@@ -17,15 +15,11 @@ class Fetched<T> {
 
 enum LoadStatus { loading, ready, error, offline }
 
-/// Shared behaviour for every data screen: show what is saved on the phone at
-/// once, then refresh it from the server. A failed refresh keeps the saved
-/// data and marks it stale.
 abstract class LoadController<T> extends GetxController {
   final Rx<LoadStatus> status = LoadStatus.loading.obs;
   final Rxn<Fetched<T>> result = Rxn<Fetched<T>>();
   final RxString message = ''.obs;
 
-  /// The data on screen is saved data that could not be refreshed.
   final RxBool stale = false.obs;
 
   final List<StreamSubscription<void>> _subscriptions = [];
@@ -35,7 +29,6 @@ abstract class LoadController<T> extends GetxController {
 
   Future<Fetched<T>> fetch(Source source);
 
-  /// Local data changed, so only the saved data is read again.
   void refreshOn(Stream<void> changes) =>
       _subscriptions.add(changes.listen((_) => refreshLocal()));
 
@@ -91,7 +84,6 @@ abstract class LoadController<T> extends GetxController {
       final saved = await fetch(Source.cache);
       if (run == _run && !isClosed) _show(saved);
     } on ApiException catch (_) {
-      // Nothing saved yet: the network decides what to show.
     } on Object catch (e, s) {
       log('Saved data is unreadable', error: e, stackTrace: s);
     }

@@ -45,7 +45,6 @@ class DashboardController extends LoadController<DashboardData> {
 
   final RxBool submitting = false.obs;
 
-  /// Moves the elapsed time forward while the page is open.
   late final Rx<DateTime> now = _clock.now().obs;
   Timer? _ticker;
 
@@ -65,7 +64,6 @@ class DashboardController extends LoadController<DashboardData> {
 
   @override
   Future<Fetched<DashboardData>> fetch(Source source) async {
-    // First, because it brings the timezone that decides what today is.
     final employee = await _employees.me(source);
     final attendance = _attendance.overview(source, recentCount);
     final leave = _leave.load(source);
@@ -84,8 +82,6 @@ class DashboardController extends LoadController<DashboardData> {
     );
   }
 
-  /// Checks in or out, whichever is next. Extra taps are ignored. Returns the
-  /// problem when nothing was recorded.
   Future<AttendanceProblem?> submitNext() async {
     final status = data?.today.status;
     if (submitting.value || status == null || status == DayStatus.checkedOut) {

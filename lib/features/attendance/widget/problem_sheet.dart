@@ -9,7 +9,6 @@ import 'package:rebs_hrms/core/widget/icon_tile.dart';
 import 'package:rebs_hrms/core/widget/pill_button.dart';
 import 'package:rebs_hrms/features/attendance/domain/attendance_problem.dart';
 
-/// Explains why nothing was recorded and offers the way forward.
 Future<void> showAttendanceProblem(
   BuildContext context,
   AttendanceProblem problem, {

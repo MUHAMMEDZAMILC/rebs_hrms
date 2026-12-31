@@ -19,7 +19,7 @@ class ApiEmployeeRepository implements EmployeeRepository {
   Future<Fetched<Employee>> me(Source source) async {
     if (source == Source.network) {
       final json = await _api.get('/employee/me');
-      Employee.fromJson(json); // Never replace good data with unreadable data.
+      Employee.fromJson(json);
       await _database.write(CacheKeys.employee, json, _clock.now());
     }
     final saved = await _database.require(CacheKeys.employee);

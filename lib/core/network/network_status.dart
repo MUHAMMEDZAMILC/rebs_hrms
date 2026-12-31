@@ -3,16 +3,12 @@ import 'dart:async';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:get/get.dart';
 
-/// Whether the phone has a network at all. That does not prove the server is
-/// reachable, so it only triggers sync and explains the state: it never stops
-/// a request from being tried.
 class NetworkStatus {
   final RxBool offline = false.obs;
 
   final StreamController<void> _online = StreamController<void>.broadcast();
   StreamSubscription<List<ConnectivityResult>>? _subscription;
 
-  /// Fires when a connection returns.
   Stream<void> get online => _online.stream;
 
   Future<void> start() async {

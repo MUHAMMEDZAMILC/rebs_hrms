@@ -33,10 +33,8 @@ class ApplyLeaveController extends GetxController {
   final RxString formError = ''.obs;
   final RxBool submitting = false.obs;
 
-  /// After the first attempt, errors update as the employee edits.
   bool _attempted = false;
 
-  /// The server may have saved a request the list does not show yet.
   bool _unconfirmed = false;
 
   bool get offline => _network.offline.value;
@@ -98,7 +96,6 @@ class ApplyLeaveController extends GetxController {
     return errors.isEmpty;
   }
 
-  /// True when the request was accepted.
   Future<bool> submit() async {
     if (submitting.value || offline) return false;
     _attempted = true;

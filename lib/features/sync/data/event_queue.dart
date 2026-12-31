@@ -6,11 +6,6 @@ import 'package:rebs_hrms/features/attendance/data/attendance_store.dart';
 import 'package:rebs_hrms/features/attendance/model/attendance_record.dart';
 import 'package:rebs_hrms/features/sync/model/queued_event.dart';
 
-/// Sends saved attendance events one at a time, oldest first.
-///
-/// An event leaves the queue only when the server has accepted or refused it.
-/// After a timeout nobody knows whether it was saved, so it stays pending and
-/// is sent again with the same ID, which the server recognises.
 class EventQueue {
   EventQueue(
     this._api,
@@ -31,7 +26,6 @@ class EventQueue {
   final ApiService _api;
   final AttendanceStore _store;
 
-  /// Called when the server already has attendance for this date, to load it.
   final Future<void> Function(String workDate)? onConflict;
   final List<Duration> backoff;
   final DateTime Function() _now;
@@ -47,15 +41,12 @@ class EventQueue {
   bool _closed = false;
   Timer? _timer;
 
-  /// Runs at most once at a time. A call during a run makes it go round once
-  /// more. [force] ignores the waiting time after a failure.
   Future<void> sync({bool force = false}) {
     if (_closed) return Future.value();
     _force = _force || force;
     _again = true;
     return _running ??= _run().whenComplete(() {
       _running = null;
-      // A call that arrived just as the run ended.
       if (_again) unawaited(sync());
     });
   }
@@ -76,12 +67,10 @@ class EventQueue {
       if (event == null) return;
       final wait = event.nextAttemptAt - _now().millisecondsSinceEpoch;
       if (!force && wait > 0) return _wakeIn(Duration(milliseconds: wait));
-      // Later events wait behind a failed one, which keeps their order.
       if (!await _send(event)) return;
     }
   }
 
-  /// False when the event must be tried again later.
   Future<bool> _send(QueuedEvent event) async {
     try {
       await _api.post('/attendance/events', event.toJson());
@@ -98,15 +87,12 @@ class EventQueue {
       if (exists) {
         try {
           await onConflict?.call(event.workDate);
-        } on ApiException {
-          // The next refresh loads it.
-        }
+        } on ApiException catch (_) {}
       }
       await _store.markRejected(
         event,
         e.code,
         e.message,
-        // If a check-in already exists, a check-out can still follow it.
         withCheckOut: event.type == EventType.checkIn && !exists,
       );
       _rejections.add(

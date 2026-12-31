@@ -8,7 +8,6 @@ import 'package:rebs_hrms/core/state/load_controller.dart';
 import 'package:rebs_hrms/core/theme/app_colors.dart';
 import 'package:rebs_hrms/core/widget/app_text.dart';
 
-/// Shown above saved data that could not be refreshed.
 class OfflineNotice extends StatelessWidget {
   const OfflineNotice(this.controller, {super.key});
 

@@ -4,7 +4,6 @@ import 'package:rebs_hrms/features/attendance/model/attendance_record.dart';
 class AttendanceRules {
   AttendanceRules._();
 
-  /// Null when [type] is allowed for a day in [status].
   static AttendanceProblem? check(EventType type, DayStatus status) =>
       switch ((type, status)) {
         (EventType.checkIn, DayStatus.notCheckedIn) => null,

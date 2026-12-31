@@ -6,7 +6,6 @@ enum EventType {
 
   const EventType(this.wire, this.label);
 
-  /// The name used by the API and the database.
   final String wire;
   final String label;
 
@@ -28,12 +27,9 @@ class AttendanceEvent {
   final DateTime at;
   final SyncState sync;
 
-  /// Why the event was refused. Empty unless rejected.
   final String reason;
 }
 
-/// One employee's attendance for one company date: what the server has, plus
-/// what this phone still has to send.
 class AttendanceRecord {
   const AttendanceRecord({
     required this.date,
@@ -44,11 +40,9 @@ class AttendanceRecord {
 
   final DateTime date;
 
-  /// Synced or pending, never rejected.
   final AttendanceEvent? checkIn;
   final AttendanceEvent? checkOut;
 
-  /// Refused events. They do not count towards the day.
   final List<AttendanceEvent> rejected;
 
   List<AttendanceEvent> get events => [?checkIn, ?checkOut, ...rejected];
@@ -58,7 +52,6 @@ class AttendanceRecord {
     return checkOut == null ? DayStatus.checkedIn : DayStatus.checkedOut;
   }
 
-  /// The state that most needs attention.
   SyncState get sync {
     if (rejected.isNotEmpty) return SyncState.rejected;
     return events.any((e) => e.sync == SyncState.pending)
@@ -68,7 +61,6 @@ class AttendanceRecord {
 
   String get rejection => rejected.map((e) => e.reason).join('\n');
 
-  /// Worked time. A day still open counts up to [now] only when it is today.
   Duration? worked(DateTime now) {
     switch (status) {
       case DayStatus.notCheckedIn:

@@ -10,7 +10,6 @@ void main() {
   late MockServer mock;
   late HttpServer server;
 
-  // 14:30 on 2 Jan 2026 in the company timezone.
   final now = DateTime.utc(2026, 1, 2, 9);
 
   setUp(() async {
@@ -126,7 +125,6 @@ void main() {
     });
 
     test('distance is checked again on the server', () async {
-      // 0.0017 degrees of latitude is about 189 m, 0.0019 about 211 m.
       final far = await post(
         '/attendance/events',
         event('a', 'check_in', latitude: 11.2588 + 0.0019),
@@ -153,7 +151,6 @@ void main() {
     });
 
     test('the work date follows the company timezone', () async {
-      // 20:00 UTC on 31 Dec is already 1 Jan in India; that day is taken.
       final (status, body) = await post(
         '/attendance/events',
         event('a', 'check_in', at: DateTime.utc(2025, 12, 31, 20)),
@@ -193,12 +190,10 @@ void main() {
       expect(await errors(leave('a', end: '2026-02-30')), 'endDate');
       expect(await errors(leave('a', reason: 'a b c d e')), 'reason');
       expect(await errors(leave('a', type: 'other')), 'type');
-      // 14 to 16 Jan is taken by the seeded pending request.
       expect(
         await errors(leave('a', start: '2026-01-16', end: '2026-01-17')),
         'endDate',
       );
-      // Six sick days with five left.
       expect(
         await errors(
           leave('a', type: 'sick', start: '2026-01-05', end: '2026-01-10'),

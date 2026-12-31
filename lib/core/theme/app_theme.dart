@@ -8,7 +8,6 @@ class AppTheme {
 
   static const String font = 'Urbanist';
 
-  /// Urbanist is a variable font, so the weight axis is set as well.
   static TextStyle style({
     double size = 14,
     FontWeight weight = FontWeight.w500,
